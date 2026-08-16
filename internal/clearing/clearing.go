@@ -119,8 +119,9 @@ func (s *Scheme) Split(paid, gate money.Cents, entry string, legs []network.Leg)
 	shares := make([]Share, 0, len(codes))
 	for _, code := range codes {
 		share := Share{Operator: code, Name: nameOf(code), Metres: metres[code]}
-		party := s.Of(code)
-		share.Name, share.Account, share.Member = party.Name, party.Account, true
+		if party := s.Of(code); party != nil {
+			share.Name, share.Account, share.Member = party.Name, party.Account, true
+		}
 		if code == entry {
 			share.Gate = gate
 		}
